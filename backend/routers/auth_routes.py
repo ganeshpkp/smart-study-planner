@@ -5,7 +5,8 @@ from fastapi import (
     Depends,
     status
 )
-
+from fastapi import Request
+from core.rate_limiter import limiter
 from fastapi.security import OAuth2PasswordRequestForm
 
 from pydantic import EmailStr, TypeAdapter, ValidationError
@@ -53,12 +54,9 @@ DUMMY_HASH = hash_password(
 # REGISTER USER
 # ==========================================
 
-@router.post(
-    "/register",
-    status_code=201
-)
-def register_user(request: UserRegister):
-
+@router.post("/register", status_code=201)
+@limiter.limit("3/minute")
+def register(request: Request, payload: UserRegister):
     full_name = request.full_name.strip()
 
     if not full_name:
@@ -112,14 +110,11 @@ def register_user(request: UserRegister):
 # LOGIN USER
 # ==========================================
 
-@router.post(
-    "/login",
-    response_model=TokenResponse
-)
-def login_user(
-
+@router.post("/login", response_model=TokenResponse)
+@limiter.limit("5/minute")
+def login(
+    request: Request,
     form_data: OAuth2PasswordRequestForm = Depends()
-
 ):
 
     invalid_credentials = HTTPException(

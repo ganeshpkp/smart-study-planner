@@ -1,7 +1,7 @@
 
 import os
 from pathlib import Path
-
+from core.ai_usage_limiter import check_ai_usage
 import numpy as np
 
 from dotenv import load_dotenv
@@ -37,13 +37,10 @@ def generate_embeddings(
         raise ValueError("Gemini API key missing")
 
     client = genai.Client(
-
         api_key=api_key,
-
         http_options=types.HttpOptions(
             timeout=120000
         )
-
     )
 
     embeddings = []
@@ -54,20 +51,16 @@ def generate_embeddings(
 
         batch = texts[i:i + batch_size]
 
+        # Check AI usage before every embedding API call
+        check_ai_usage()
+
         response = client.models.embed_content(
-
             model=get_embedding_model(),
-
             contents=batch,
-
             config=types.EmbedContentConfig(
-
                 task_type=task_type,
-
                 output_dimensionality=768
-
             )
-
         )
 
         if len(response.embeddings) != len(batch):

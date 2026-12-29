@@ -1,5 +1,6 @@
 
 import os
+from core.ai_usage_limiter import check_ai_usage
 from pathlib import Path
 from dotenv import load_dotenv
 from google import genai
@@ -29,6 +30,10 @@ def generate_response(prompt: str) -> str:
     )
 
     print("Using model:", model_name, flush=True)
+
+    # Check AI usage limit before calling Gemini
+    check_ai_usage()
+
     print("Sending request to Gemini...", flush=True)
 
     response = client.models.generate_content(
