@@ -14,3 +14,44 @@ frontend/dist/
 
 # IDE
 .vscode/
+
+# Python virtual environments
+backend/venv/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies and build
+frontend/node_modules/
+frontend/dist/
+node_modules/
+
+# IDE files
+.vscode/
+.idea/
+
+# Temporary testing files
+backend/test_email.py
+backend/test_missed_targets.py
+backend/test_daily_notification.py
+backend/create_notification_test_data.py
+backend/check_students.py
+backend/daily_email_preview.html
+api_schema.json
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
