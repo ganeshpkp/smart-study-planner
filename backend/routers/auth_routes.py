@@ -54,56 +54,49 @@ DUMMY_HASH = hash_password(
 # REGISTER USER
 # ==========================================
 
+
+# ==========================================
+# REGISTER USER
+# ==========================================
+
 @router.post("/register", status_code=201)
 @limiter.limit("3/minute")
 def register(request: Request, payload: UserRegister):
-    full_name = request.full_name.strip()
+
+    full_name = payload.full_name.strip()
 
     if not full_name:
 
         raise HTTPException(
-
             status_code=400,
-
             detail="Full name cannot be empty"
-
         )
 
     password_hash = hash_password(
-        request.password
+        payload.password
     )
 
     try:
 
         user = create_user(
-
             full_name=full_name,
-
-            email=str(request.email),
-
+            email=str(payload.email),
             password_hash=password_hash
-
         )
 
     except DuplicateKeyError as e:
 
         raise HTTPException(
-
             status_code=409,
-
             detail="Email is already registered"
-
         ) from e
 
     return {
-
         "status": "success",
-
         "message": "Account created successfully",
-
         "user": user
-
     }
+
 
 
 # ==========================================
